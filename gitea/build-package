@@ -24,7 +24,7 @@ for dist in "${all_dist[@]}"; do
     rm -rf "$DESTDIR"
 
     wget -q https://github.com/$repo/releases/download/v$new/gitea-$new-linux-$dist -O "$STARTDIR/gitea"
-    wget -q https://raw.githubusercontent.com/go-gitea/gitea/master/contrib/systemd/gitea.service -O "$STARTDIR/gitea.service"
+    wget -q https://raw.githubusercontent.com/go-gitea/gitea/master/contrib/service/systemd/gitea.service -O "$STARTDIR/gitea.service"
 
     # Install files
     install -Dm 755 "$STARTDIR/gitea" "$DESTDIR/usr/local/bin/gitea"
