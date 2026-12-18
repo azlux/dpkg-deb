@@ -17,14 +17,14 @@ repo="go-gitea/gitea"
 api=$(curl --silent "https://api.github.com/repos/$repo/releases/latest")
 new=$(echo $api | grep -Po '"tag_name": "v\K.*?(?=")')
     
-all_dist=('amd64' '386' 'arm-6' 'arm64')
+all_dist=('amd64' 'arm-6' 'arm64')
 for dist in "${all_dist[@]}"; do
 
     # Remove potential leftovers from a previous build
     rm -rf "$DESTDIR"
 
     wget -q https://github.com/$repo/releases/download/v$new/gitea-$new-linux-$dist -O "$STARTDIR/gitea"
-    wget -q https://raw.githubusercontent.com/go-gitea/gitea/master/contrib/systemd/gitea.service -O "$STARTDIR/gitea.service"
+    wget -q https://raw.githubusercontent.com/go-gitea/gitea/master/contrib/service/systemd/gitea.service -O "$STARTDIR/gitea.service"
 
     # Install files
     install -Dm 755 "$STARTDIR/gitea" "$DESTDIR/usr/local/bin/gitea"
@@ -42,7 +42,6 @@ for dist in "${all_dist[@]}"; do
     # Modify control file for build
     sed -i "s/VERSION-TO-REPLACE/$new/" "$DESTDIR/DEBIAN/control"
     [ "$dist" == "arm-6" ] &&  dist="armhf"
-    [ "$dist" == "386" ] && dist="i386"
     sed -i "s/ARCHI-TO-REPLACE/$dist/" "$DESTDIR/DEBIAN/control"
     
     # Build .deb
